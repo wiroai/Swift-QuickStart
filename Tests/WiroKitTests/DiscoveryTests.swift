@@ -58,7 +58,7 @@ struct DiscoveryModelTests {
 
     @Test("keeps the dynamicprice JSON string from Tool/List")
     func dynamicPriceString() {
-        let tiers = #"[{"inputs":{},"price":0.09,"priceMethod":"cpr"}]"#
+        let tiers = #"[{"inputs":{},"price":0.09,"priceMethod":"per-run"}]"#
 
         let model = WiroModel.parse(["dynamicprice": .string(tiers)])
 
@@ -71,7 +71,7 @@ struct DiscoveryModelTests {
             #"""
             {
               "dynamicprice": [
-                { "inputs": {}, "price": 0.039, "priceMethod": "cpo" }
+                { "inputs": {}, "price": 0.039, "priceMethod": "per-output-file" }
               ]
             }
             """#
@@ -82,7 +82,7 @@ struct DiscoveryModelTests {
         let decoded = try JSONDecoder()
             .decode(WiroJSONValue.self, from: Data(text.utf8))
 
-        #expect(text == #"[{"inputs":{},"price":0.039,"priceMethod":"cpo"}]"#)
+        #expect(text == #"[{"inputs":{},"price":0.039,"priceMethod":"per-output-file"}]"#)
         #expect(decoded == json["dynamicprice"])
     }
 
