@@ -81,37 +81,42 @@ public struct WiroFlux2ProRequest: WiroModelRequest, Sendable, Equatable {
     }
 }
 
-/// Typed request for `openai/gpt-image-2`.
-public struct WiroGptImage2Request: WiroModelRequest, Sendable, Equatable {
+/// Typed request for `openai/gpt-image-2-6-sunburst`.
+public struct WiroGptImage26SunburstRequest: WiroModelRequest, Sendable, Equatable {
     /// Text prompt (`prompt`).
     public let prompt: String
     /// Output resolution (`resolution`).
-    public let resolution: WiroGptImage2Resolution
+    public let resolution: WiroGptImage26SunburstResolution
     /// Aspect ratio (`ratio`).
-    public let ratio: WiroGptImage2Ratio
+    public let ratio: WiroGptImage26SunburstRatio
     /// Generation quality (`quality`).
-    public let quality: WiroGptImage2Quality
+    public let quality: WiroGptImage26SunburstQuality
     /// Number of samples to generate (`samples`).
     public let samples: Int
     /// Optional input images (`inputImage`).
     public let inputImages: [WiroFileInput]?
     /// Optional input image masks (`inputImageMask`).
     public let inputImageMasks: [WiroFileInput]?
+    /// Optional markup overlays showing where the change should go
+    /// (`inputImageMarkup`).
+    public let inputImageMarkups: [WiroFileInput]?
+    /// Planning depth (`complexity`).
+    public let complexity: WiroGptImage26SunburstComplexity?
     /// Background mode (`background`).
-    public let background: WiroGptImage2Background?
+    public let background: WiroGptImage26SunburstBackground?
     /// Output image format (`outputFormat`).
-    public let outputFormat: WiroGptImage2OutputFormat?
+    public let outputFormat: WiroGptImage26SunburstOutputFormat?
     /// Output compression level (`outputCompression`).
     public let outputCompression: Int?
     /// Content moderation level (`moderation`).
-    public let moderation: WiroGptImage2Moderation?
+    public let moderation: WiroGptImage26SunburstModeration?
 
     /// Target model identifier (`owner/project`).
     public var model: WiroModelID {
-        WiroRequestValidation.model("openai", "gpt-image-2")
+        WiroRequestValidation.model("openai", "gpt-image-2-6-sunburst")
     }
 
-    /// Creates a GPT Image 2 request.
+    /// Creates a GPT Image 2.6 Sunburst request.
     ///
     /// - Parameters:
     ///   - prompt: Text prompt (`prompt`).
@@ -121,6 +126,8 @@ public struct WiroGptImage2Request: WiroModelRequest, Sendable, Equatable {
     ///   - samples: Number of samples to generate (`samples`).
     ///   - inputImages: Optional input images (`inputImage`).
     ///   - inputImageMasks: Optional input image masks (`inputImageMask`).
+    ///   - inputImageMarkups: Optional markup overlays (`inputImageMarkup`).
+    ///   - complexity: Planning depth (`complexity`).
     ///   - background: Background mode (`background`).
     ///   - outputFormat: Output image format (`outputFormat`).
     ///   - outputCompression: Output compression (`outputCompression`).
@@ -128,16 +135,18 @@ public struct WiroGptImage2Request: WiroModelRequest, Sendable, Equatable {
     /// - Throws: `WiroError.validation` when a constraint is violated.
     public init(
         prompt: String,
-        resolution: WiroGptImage2Resolution,
-        ratio: WiroGptImage2Ratio,
-        quality: WiroGptImage2Quality,
+        resolution: WiroGptImage26SunburstResolution,
+        ratio: WiroGptImage26SunburstRatio,
+        quality: WiroGptImage26SunburstQuality,
         samples: Int,
         inputImages: [WiroFileInput]? = nil,
         inputImageMasks: [WiroFileInput]? = nil,
-        background: WiroGptImage2Background? = nil,
-        outputFormat: WiroGptImage2OutputFormat? = nil,
+        inputImageMarkups: [WiroFileInput]? = nil,
+        complexity: WiroGptImage26SunburstComplexity? = nil,
+        background: WiroGptImage26SunburstBackground? = nil,
+        outputFormat: WiroGptImage26SunburstOutputFormat? = nil,
         outputCompression: Int? = nil,
-        moderation: WiroGptImage2Moderation? = nil
+        moderation: WiroGptImage26SunburstModeration? = nil
     ) throws {
         try WiroRequestValidation.requireNonEmpty(prompt, label: "prompt")
         try WiroRequestValidation.requireMaxLength(
@@ -164,6 +173,8 @@ public struct WiroGptImage2Request: WiroModelRequest, Sendable, Equatable {
         self.samples = samples
         self.inputImages = inputImages
         self.inputImageMasks = inputImageMasks
+        self.inputImageMarkups = inputImageMarkups
+        self.complexity = complexity
         self.background = background
         self.outputFormat = outputFormat
         self.outputCompression = outputCompression
@@ -185,6 +196,12 @@ public struct WiroGptImage2Request: WiroModelRequest, Sendable, Equatable {
         }
         if let files = WiroRequestEncoding.files(inputImageMasks) {
             json["inputImageMask"] = files
+        }
+        if let files = WiroRequestEncoding.files(inputImageMarkups) {
+            json["inputImageMarkup"] = files
+        }
+        if let complexity {
+            json["complexity"] = .string(complexity.apiValue)
         }
         if let background {
             json["background"] = .string(background.apiValue)

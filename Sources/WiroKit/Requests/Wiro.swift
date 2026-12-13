@@ -62,21 +62,23 @@ public enum Wiro {
         )
     }
 
-    /// Generates or edits images with `openai/gpt-image-2`.
-    public static func gptImage2(
+    /// Generates or edits images with `openai/gpt-image-2-6-sunburst`.
+    public static func gptImage26Sunburst(
         prompt: String,
-        resolution: WiroGptImage2Resolution,
-        ratio: WiroGptImage2Ratio,
-        quality: WiroGptImage2Quality,
+        resolution: WiroGptImage26SunburstResolution,
+        ratio: WiroGptImage26SunburstRatio,
+        quality: WiroGptImage26SunburstQuality,
         samples: Int,
         inputImages: [WiroFileInput]? = nil,
         inputImageMasks: [WiroFileInput]? = nil,
-        background: WiroGptImage2Background? = nil,
-        outputFormat: WiroGptImage2OutputFormat? = nil,
+        inputImageMarkups: [WiroFileInput]? = nil,
+        complexity: WiroGptImage26SunburstComplexity? = nil,
+        background: WiroGptImage26SunburstBackground? = nil,
+        outputFormat: WiroGptImage26SunburstOutputFormat? = nil,
         outputCompression: Int? = nil,
-        moderation: WiroGptImage2Moderation? = nil
-    ) throws -> WiroGptImage2Request {
-        try WiroGptImage2Request(
+        moderation: WiroGptImage26SunburstModeration? = nil
+    ) throws -> WiroGptImage26SunburstRequest {
+        try WiroGptImage26SunburstRequest(
             prompt: prompt,
             resolution: resolution,
             ratio: ratio,
@@ -84,6 +86,8 @@ public enum Wiro {
             samples: samples,
             inputImages: inputImages,
             inputImageMasks: inputImageMasks,
+            inputImageMarkups: inputImageMarkups,
+            complexity: complexity,
             background: background,
             outputFormat: outputFormat,
             outputCompression: outputCompression,
@@ -243,23 +247,6 @@ public enum Wiro {
             resolution: resolution,
             negativePrompt: negativePrompt,
             seed: seed
-        )
-    }
-
-    /// Generates video with `openai/sora-2-pro`.
-    public static func sora2Pro(
-        prompt: String,
-        seconds: Int,
-        inputImages: [WiroFileInput]? = nil,
-        resolution: WiroSora2ProResolution? = nil,
-        ratio: WiroSora2ProRatio? = nil
-    ) throws -> WiroSora2ProRequest {
-        try WiroSora2ProRequest(
-            prompt: prompt,
-            seconds: seconds,
-            inputImages: inputImages,
-            resolution: resolution,
-            ratio: ratio
         )
     }
 
