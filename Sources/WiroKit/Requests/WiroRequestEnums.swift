@@ -11,8 +11,8 @@ public enum WiroFlux2ProOutputFormat: String, Sendable, Equatable, Hashable {
     public var apiValue: String { rawValue }
 }
 
-/// Wire values for ``WiroGptImage2Resolution``.
-public enum WiroGptImage2Resolution: String, Sendable, Equatable, Hashable {
+/// Wire values for ``WiroGptImage26SunburstResolution``.
+public enum WiroGptImage26SunburstResolution: String, Sendable, Equatable, Hashable {
     /// Wire value `1k`.
     case r1k = "1k"
     /// Wire value `2k`.
@@ -24,8 +24,8 @@ public enum WiroGptImage2Resolution: String, Sendable, Equatable, Hashable {
     public var apiValue: String { rawValue }
 }
 
-/// Wire values for ``WiroGptImage2Ratio``.
-public enum WiroGptImage2Ratio: String, Sendable, Equatable, Hashable {
+/// Wire values for ``WiroGptImage26SunburstRatio``.
+public enum WiroGptImage26SunburstRatio: String, Sendable, Equatable, Hashable {
     /// Wire value `1:1`.
     case square = "1:1"
     /// Wire value `3:2`.
@@ -45,8 +45,25 @@ public enum WiroGptImage2Ratio: String, Sendable, Equatable, Hashable {
     public var apiValue: String { rawValue }
 }
 
-/// Wire values for ``WiroGptImage2Quality``.
-public enum WiroGptImage2Quality: String, Sendable, Equatable, Hashable {
+/// Wire values for ``WiroGptImage26SunburstQuality``.
+public enum WiroGptImage26SunburstQuality: String, Sendable, Equatable, Hashable {
+    /// Wire value `low`.
+    case low
+    /// Wire value `medium`.
+    case medium
+    /// Wire value `high`.
+    case high
+    /// Wire value `xhigh`.
+    case xhigh
+    /// Wire value `max`.
+    case max
+
+    /// Value sent to the Wiro API.
+    public var apiValue: String { rawValue }
+}
+
+/// Wire values for ``WiroGptImage26SunburstComplexity``.
+public enum WiroGptImage26SunburstComplexity: String, Sendable, Equatable, Hashable {
     /// Wire value `low`.
     case low
     /// Wire value `medium`.
@@ -58,10 +75,12 @@ public enum WiroGptImage2Quality: String, Sendable, Equatable, Hashable {
     public var apiValue: String { rawValue }
 }
 
-/// Wire values for ``WiroGptImage2Background``.
-public enum WiroGptImage2Background: String, Sendable, Equatable, Hashable {
+/// Wire values for ``WiroGptImage26SunburstBackground``.
+public enum WiroGptImage26SunburstBackground: String, Sendable, Equatable, Hashable {
     /// Wire value `auto`.
     case auto
+    /// Wire value `transparent`.
+    case transparent
     /// Wire value `opaque`.
     case opaque
 
@@ -69,8 +88,8 @@ public enum WiroGptImage2Background: String, Sendable, Equatable, Hashable {
     public var apiValue: String { rawValue }
 }
 
-/// Wire values for ``WiroGptImage2OutputFormat``.
-public enum WiroGptImage2OutputFormat: String, Sendable, Equatable, Hashable {
+/// Wire values for ``WiroGptImage26SunburstOutputFormat``.
+public enum WiroGptImage26SunburstOutputFormat: String, Sendable, Equatable, Hashable {
     /// Wire value `png`.
     case png
     /// Wire value `jpeg`.
@@ -82,8 +101,8 @@ public enum WiroGptImage2OutputFormat: String, Sendable, Equatable, Hashable {
     public var apiValue: String { rawValue }
 }
 
-/// Wire values for ``WiroGptImage2Moderation``.
-public enum WiroGptImage2Moderation: String, Sendable, Equatable, Hashable {
+/// Wire values for ``WiroGptImage26SunburstModeration``.
+public enum WiroGptImage26SunburstModeration: String, Sendable, Equatable, Hashable {
     /// Wire value `auto`.
     case auto
     /// Wire value `low`.
@@ -343,32 +362,6 @@ public enum WiroVeo31Resolution: String, Sendable, Equatable, Hashable {
     case r1080p = "1080p"
     /// Wire value `4k`.
     case r4k = "4k"
-
-    /// Value sent to the Wiro API.
-    public var apiValue: String { rawValue }
-}
-
-/// Wire values for ``WiroSora2ProResolution``.
-public enum WiroSora2ProResolution: String, Sendable, Equatable, Hashable {
-    /// Wire value `720p`.
-    case r720p = "720p"
-    /// Wire value `1024p`.
-    case r1024p = "1024p"
-    /// Wire value `1080p`.
-    case r1080p = "1080p"
-
-    /// Value sent to the Wiro API.
-    public var apiValue: String { rawValue }
-}
-
-/// Wire values for ``WiroSora2ProRatio``.
-public enum WiroSora2ProRatio: String, Sendable, Equatable, Hashable {
-    /// Wire value `16:9`.
-    case landscape16x9 = "16:9"
-    /// Wire value `9:16`.
-    case portrait9x16 = "9:16"
-    /// Wire value `auto`.
-    case auto
 
     /// Value sent to the Wiro API.
     public var apiValue: String { rawValue }

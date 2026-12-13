@@ -6,6 +6,8 @@ private let sampleURL = URL(string: "https://example.com/in.png")!
 private let sampleFile = WiroFileInput.url(sampleURL)
 private let maskURL = URL(string: "https://example.com/mask.png")!
 private let maskFile = WiroFileInput.url(maskURL)
+private let markupURL = URL(string: "https://example.com/markup.png")!
+private let markupFile = WiroFileInput.url(markupURL)
 
 @Suite("Wire contract fixtures")
 struct WireContractTests {
@@ -27,16 +29,18 @@ struct WireContractTests {
                 ).parameters()
             ),
             (
-                "gpt_image_2",
-                try Wiro.gptImage2(
+                "gpt_image_2_6_sunburst",
+                try Wiro.gptImage26Sunburst(
                     prompt: "A mug",
                     resolution: .r1k,
                     ratio: .square,
-                    quality: .low,
+                    quality: .xhigh,
                     samples: 2,
                     inputImages: [sampleFile],
                     inputImageMasks: [maskFile],
-                    background: .opaque,
+                    inputImageMarkups: [markupFile],
+                    complexity: .medium,
+                    background: .transparent,
                     outputFormat: .webp,
                     outputCompression: 80,
                     moderation: .low
@@ -116,16 +120,6 @@ struct WireContractTests {
                     resolution: .r720p,
                     negativePrompt: "blur",
                     seed: 3
-                ).parameters()
-            ),
-            (
-                "sora2_pro",
-                try Wiro.sora2Pro(
-                    prompt: "city",
-                    seconds: 8,
-                    inputImages: [sampleFile],
-                    resolution: .r1080p,
-                    ratio: .landscape16x9
                 ).parameters()
             ),
             (

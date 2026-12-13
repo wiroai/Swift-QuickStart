@@ -6,6 +6,8 @@ private let sampleURL = URL(string: "https://example.com/in.png")!
 private let sampleFile = WiroFileInput.url(sampleURL)
 private let maskURL = URL(string: "https://example.com/mask.png")!
 private let maskFile = WiroFileInput.url(maskURL)
+private let markupURL = URL(string: "https://example.com/markup.png")!
+private let markupFile = WiroFileInput.url(markupURL)
 
 @Suite("Typed model requests")
 struct RequestTests {
@@ -54,47 +56,51 @@ struct RequestTests {
         }
     }
 
-    @Test("GptImage2 full, minimal, and validation")
-    func gptImage2() throws {
-        let full = try Wiro.gptImage2(
+    @Test("GptImage26Sunburst full, minimal, and validation")
+    func gptImage26Sunburst() throws {
+        let full = try Wiro.gptImage26Sunburst(
             prompt: "A mug",
             resolution: .r1k,
             ratio: .square,
-            quality: .low,
+            quality: .xhigh,
             samples: 2,
             inputImages: [sampleFile],
             inputImageMasks: [maskFile],
-            background: .opaque,
+            inputImageMarkups: [markupFile],
+            complexity: .medium,
+            background: .transparent,
             outputFormat: .webp,
             outputCompression: 80,
             moderation: .low
         )
-        #expect(full.model.slug == "openai/gpt-image-2")
+        #expect(full.model.slug == "openai/gpt-image-2-6-sunburst")
         #expect(full.parameters() == [
             "prompt": .string("A mug"),
             "resolution": .string("1k"),
             "ratio": .string("1:1"),
-            "quality": .string("low"),
+            "quality": .string("xhigh"),
             "samples": .number(2),
             "inputImage": .array([.string(sampleURL.absoluteString)]),
             "inputImageMask": .array([.string(maskURL.absoluteString)]),
-            "background": .string("opaque"),
+            "inputImageMarkup": .array([.string(markupURL.absoluteString)]),
+            "complexity": .string("medium"),
+            "background": .string("transparent"),
             "outputFormat": .string("webp"),
             "outputCompression": .number(80),
             "moderation": .string("low"),
         ])
-        let minimal = try Wiro.gptImage2(
+        let minimal = try Wiro.gptImage26Sunburst(
             prompt: "A mug",
             resolution: .r4k,
             ratio: .landscape16x9,
-            quality: .high,
+            quality: .max,
             samples: 1
         )
         #expect(minimal.parameters().keys.sorted() == [
             "prompt", "quality", "ratio", "resolution", "samples",
         ])
         #expect(throws: WiroError.self) {
-            try Wiro.gptImage2(
+            try Wiro.gptImage26Sunburst(
                 prompt: "A mug",
                 resolution: .r1k,
                 ratio: .square,
@@ -283,18 +289,6 @@ struct RequestTests {
         #expect(req.parameters()["inputImage3"] != nil)
         #expect(throws: WiroError.self) {
             try Wiro.veo31(durationSeconds: 5)
-        }
-    }
-
-    @Test("Sora2Pro seconds string")
-    func sora2Pro() throws {
-        let req = try Wiro.sora2Pro(prompt: "city", seconds: 8)
-        #expect(req.parameters() == [
-            "prompt": .string("city"),
-            "seconds": .string("8"),
-        ])
-        #expect(throws: WiroError.self) {
-            try Wiro.sora2Pro(prompt: "city", seconds: 7)
         }
     }
 

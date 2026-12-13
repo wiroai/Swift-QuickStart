@@ -215,8 +215,8 @@ struct DiscoveryModelTests {
                 {
                   "id": "1",
                   "slugowner": "openai",
-                  "slugproject": "gpt-image-2",
-                  "title": "GPT Image 2"
+                  "slugproject": "gpt-image-2-6-sunburst",
+                  "title": "GPT Image 2.6 Sunburst"
                 }
               ]
             }
@@ -228,7 +228,7 @@ struct DiscoveryModelTests {
         #expect(category.total == 2)
         #expect(category.models.count == 1)
         #expect(category.models[0].owner == "openai")
-        #expect(category.models[0].slug == "gpt-image-2")
+        #expect(category.models[0].slug == "gpt-image-2-6-sunburst")
     }
 }
 
@@ -262,8 +262,8 @@ struct DiscoveryClientTests {
                     {
                       "id": "1",
                       "cleanslugowner": "openai",
-                      "cleanslugproject": "gpt-image-2",
-                      "title": "GPT Image 2"
+                      "cleanslugproject": "gpt-image-2-6-sunburst",
+                      "title": "GPT Image 2.6 Sunburst"
                     }
                   ]
                 }
@@ -285,7 +285,7 @@ struct DiscoveryClientTests {
         #expect(page.isSuccess)
         #expect(page.total == 1)
         #expect(page.items.count == 1)
-        #expect(page.items[0].slug == "gpt-image-2")
+        #expect(page.items[0].slug == "gpt-image-2-6-sunburst")
         #expect(await transport.requestCount == 1)
     }
 

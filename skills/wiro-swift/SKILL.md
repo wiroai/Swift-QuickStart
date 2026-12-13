@@ -72,7 +72,7 @@ case .failure(let task, let reason): // .cancelled, .nonZeroExit or .other
 }
 ```
 
-Typed factories (type `Wiro.` in Xcode): image `flux2Pro`, `gptImage2`, `nanoBananaPro`, `seedreamV4`, `grokImagineImage`; video `runwayGen45`, `seedance20`, `klingV3`, `veo31`, `sora2Pro`, `hailuo23Fast`, `grokImagineVideo`; music `lyria3`. They check required parameters and options at compile time and throw `WiroError.validation` when a value is out of range.
+Typed factories (type `Wiro.` in Xcode): image `flux2Pro`, `gptImage26Sunburst`, `nanoBananaPro`, `seedreamV4`, `grokImagineImage`; video `runwayGen45`, `seedance20`, `klingV3`, `veo31`, `hailuo23Fast`, `grokImagineVideo`; music `lyria3`. They check required parameters and options at compile time and throw `WiroError.validation` when a value is out of range.
 
 Any other catalog model, speech and LLMs included, runs through `Wiro.model` with its `owner/project` slug. Read the schema first:
 

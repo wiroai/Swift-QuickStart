@@ -138,7 +138,7 @@ All failures surface as ``WiroError``:
 - ``WiroModelRequest``
 - ``WiroDynamicRequest``
 - ``WiroFlux2ProRequest``
-- ``WiroGptImage2Request``
+- ``WiroGptImage26SunburstRequest``
 - ``WiroNanoBananaProRequest``
 - ``WiroSeedreamV4Request``
 - ``WiroGrokImagineImageRequest``
@@ -146,7 +146,6 @@ All failures surface as ``WiroError``:
 - ``WiroSeedance20Request``
 - ``WiroKlingV3Request``
 - ``WiroVeo31Request``
-- ``WiroSora2ProRequest``
 - ``WiroHailuo23FastRequest``
 - ``WiroGrokImagineVideoRequest``
 - ``WiroLyria3Request``

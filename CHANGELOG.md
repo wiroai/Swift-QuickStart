@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Breaking: `Wiro.gptImage2` and `WiroGptImage2Request` are replaced by
+  `Wiro.gptImage26Sunburst` and `WiroGptImage26SunburstRequest`, which run
+  `openai/gpt-image-2-6-sunburst`. OpenAI retires `gpt-image-2` on
+  2027-02-10. The `WiroGptImage2*` option enums are renamed to
+  `WiroGptImage26Sunburst*`.
+- The new request adds the `xhigh` and `max` quality tiers, a `transparent`
+  background, `complexity` (`WiroGptImage26SunburstComplexity`) and
+  `inputImageMarkups`. The server's default output format is now JPEG.
+- Breaking: the typed `Wiro.sora2Pro` / `WiroSora2ProRequest` binding and
+  the `WiroSora2ProResolution` and `WiroSora2ProRatio` enums are removed
+  because `openai/sora-2-pro` is not in the public Wiro AI catalog. The
+  README schema sample now reads `google/veo3-1`.
 - `WiroModel.dynamicPrice` reads `dynamicprice` as JSON text from both
   `Tool/List` and `Tool/Detail`.
 

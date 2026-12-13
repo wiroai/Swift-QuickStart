@@ -62,7 +62,7 @@ struct WiroTaskParsingTests {
               "totalcost": "0.04",
               "debugoutput": "ok",
               "modelslugowner": "openai",
-              "modelslugproject": "gpt-image-2",
+              "modelslugproject": "gpt-image-2-6-sunburst",
               "parameters": {"prompt": "hi"},
               "outputs": [
                 {

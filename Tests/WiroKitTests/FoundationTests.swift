@@ -318,18 +318,18 @@ struct IdentifierTests {
     func modelIDSuccess() throws {
         let id = try WiroModelID(
             owner: "openai",
-            project: "gpt-image-2"
+            project: "gpt-image-2-6-sunburst"
         )
         #expect(id.owner == "openai")
-        #expect(id.project == "gpt-image-2")
-        #expect(id.slug == "openai/gpt-image-2")
-        #expect(id.description == "openai/gpt-image-2")
+        #expect(id.project == "gpt-image-2-6-sunburst")
+        #expect(id.slug == "openai/gpt-image-2-6-sunburst")
+        #expect(id.description == "openai/gpt-image-2-6-sunburst")
     }
 
     @Test("WiroModelID parsing succeeds for owner/project")
     func modelIDParsingSuccess() {
-        let id = WiroModelID(parsing: "openai/gpt-image-2")
-        #expect(id?.slug == "openai/gpt-image-2")
+        let id = WiroModelID(parsing: "openai/gpt-image-2-6-sunburst")
+        #expect(id?.slug == "openai/gpt-image-2-6-sunburst")
 
         let dotted = WiroModelID(parsing: "black-forest-labs/flux-2-pro")
         #expect(dotted?.owner == "black-forest-labs")
@@ -364,7 +364,7 @@ struct IdentifierTests {
 
     @Test("WiroModelID Codable round-trip")
     func modelIDCodable() throws {
-        let id = try WiroModelID(owner: "openai", project: "gpt-image-2")
+        let id = try WiroModelID(owner: "openai", project: "gpt-image-2-6-sunburst")
         let data = try JSONEncoder().encode(id)
         let decoded = try JSONDecoder().decode(WiroModelID.self, from: data)
         #expect(decoded == id)

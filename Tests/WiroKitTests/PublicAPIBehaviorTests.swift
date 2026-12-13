@@ -124,16 +124,10 @@ struct PublicAPIBehaviorTests {
         #expect(page.errors[0].message == "Nope")
     }
 
-    @Test("request enum apiValue matrix covers Kling and Sora cases")
+    @Test("request enum apiValue matrix covers Kling, Hailuo, and Grok cases")
     func requestEnumAPIValues() {
         #expect(WiroKlingV3ShotType.customize.apiValue == "customize")
         #expect(WiroKlingV3ShotType.intelligence.apiValue == "intelligence")
-        #expect(WiroSora2ProResolution.r720p.apiValue == "720p")
-        #expect(WiroSora2ProResolution.r1024p.apiValue == "1024p")
-        #expect(WiroSora2ProResolution.r1080p.apiValue == "1080p")
-        #expect(WiroSora2ProRatio.landscape16x9.apiValue == "16:9")
-        #expect(WiroSora2ProRatio.portrait9x16.apiValue == "9:16")
-        #expect(WiroSora2ProRatio.auto.apiValue == "auto")
         #expect(WiroHailuo23FastResolution.r768p.apiValue == "768P")
         #expect(WiroHailuo23FastResolution.r1080p.apiValue == "1080P")
         #expect(WiroGrokImagineVideoResolution.r480p.apiValue == "480p")

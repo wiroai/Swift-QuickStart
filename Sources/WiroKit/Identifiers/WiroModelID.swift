@@ -11,7 +11,7 @@ public struct WiroModelID: Sendable, Hashable, Codable,
     /// The model owner slug (for example `"openai"`).
     public let owner: String
 
-    /// The model project slug (for example `"gpt-image-2"`).
+    /// The model project slug (for example `"gpt-image-2-6-sunburst"`).
     public let project: String
 
     /// The combined `owner/project` slug.
