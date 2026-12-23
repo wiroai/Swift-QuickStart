@@ -17,7 +17,7 @@ Add the package with Swift Package Manager:
 dependencies: [
     .package(
         url: "https://github.com/wiroai/Swift-QuickStart.git",
-        from: "0.1.1"
+        from: "0.2.0"
     ),
 ],
 ```

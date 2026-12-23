@@ -48,7 +48,7 @@ Add WiroKit to your `Package.swift`:
 dependencies: [
     .package(
         url: "https://github.com/wiroai/Swift-QuickStart.git",
-        from: "0.1.1"
+        from: "0.2.0"
     ),
 ],
 ```

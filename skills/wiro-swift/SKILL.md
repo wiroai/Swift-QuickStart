@@ -23,7 +23,7 @@ Requirements: iOS 17+, Swift 6 (Xcode 16 or later) and a Wiro project with an AP
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/wiroai/Swift-QuickStart.git", from: "0.1.1"),
+    .package(url: "https://github.com/wiroai/Swift-QuickStart.git", from: "0.2.0"),
 ],
 ```
 
