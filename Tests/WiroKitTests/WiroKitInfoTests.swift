@@ -5,6 +5,6 @@ import WiroKit
 struct WiroKitInfoTests {
     @Test("version matches the current package version")
     func versionMatchesCurrentPackageVersion() {
-        #expect(WiroKitInfo.version == "0.1.0")
+        #expect(WiroKitInfo.version == "0.1.1")
     }
 }

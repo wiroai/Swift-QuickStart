@@ -23,7 +23,7 @@ Requirements: iOS 17+, Swift 6 (Xcode 16 or later) and a Wiro project with an AP
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/wiroai/Swift-QuickStart.git", from: "0.1.0"),
+    .package(url: "https://github.com/wiroai/Swift-QuickStart.git", from: "0.1.1"),
 ],
 ```
 
@@ -86,13 +86,15 @@ let problems = schema.validate(parameters) // [] when the parameters fit
 let result = try await client.subscribe(Wiro.model("owner/project", parameters: parameters))
 ```
 
-`schema.parameters` lists each input's `name` and `isRequired`, and `schema.model.approximateCost` is Wiro's approximate cost for the model.
+`schema.parameters` lists each input's `name` and `isRequired`, and its enum case carries the default, the limits and the options.
+
+Prices before a run: `schema.model.dynamicPrice` is JSON text with the model's price rows (format: https://wiro.ai/docs/pricing). `approximateCost` is `0` for a model that has them, so read it only when there are no rows. Both are list prices: `schema.model.discount` is the percent that comes off (`nil` for none, `100` for a free run).
 
 Where the results are:
 
 - `task.outputs` holds `WiroTaskOutput` values: `url` for generated files, `contentType`, and `isImage`, `isVideo`, `isAudio`, `isText`.
 - Text and LLM output: `task.outputs.first?.content?.rawText` (also `answers` and `thinking`). `task.debugOutput` has the merged text.
-- `task.totalCost` is the final billed cost. Report it after a test run.
+- `task.chargedCost` is what the wallet paid (`0` for a free, failed or cancelled run). Report it after a test run. It is `nil` until the charge is booked, a second or two after the run ends, so the task from `subscribe` or `waitForTask` often lacks it: wait a second and read the task again with `getTask`, up to five times. If it is still `nil` after a successful run, report `task.totalCost` as the list price. `totalCost` never includes the discount, and a failed run has one too.
 - `subscribe` returns `.success` only for a completed task with exit code 0. `waitForTask` and `getTask` return a `WiroTask`, so check `task.isSuccessful` or use `WiroTaskResult.from(task:)`.
 
 ## Wait for a task

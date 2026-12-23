@@ -16,7 +16,9 @@ public struct WiroModelParameterOption: Sendable, Equatable {
     /// Parses an option from a Wiro payload.
     public static func parse(_ json: WiroJSON) -> WiroModelParameterOption {
         WiroModelParameterOption(
-            label: JSONReader.string(json, "label") ?? "",
+            label: JSONReader.string(json, "text")
+                ?? JSONReader.string(json, "label")
+                ?? "",
             value: JSONReader.string(json, "value") ?? ""
         )
     }
@@ -75,7 +77,8 @@ public enum WiroModelParameter: Sendable, Equatable {
         maximum: Double?,
         step: Double?
     )
-    /// A single-line or multiline text parameter.
+    /// A single-line or multiline text parameter. The default of a prompt is
+    /// usually a sample text to show in a form.
     case text(
         info: WiroModelParameterInfo,
         defaultValue: String?
@@ -136,25 +139,33 @@ public enum WiroModelParameter: Sendable, Equatable {
             onMalformedJSON: onMalformedJSON
         ).map(WiroModelParameterOption.parse)
 
+        let defaultValue = setting(json, "defaultvalue", olderKey: "default")
+
         switch type.lowercased() {
         case "select":
             return .select(
                 info: info,
                 options: options,
-                defaultValue: JSONReader.string(json, "default")
+                defaultValue: JSONReader.string(defaultValue)
             )
         case "range", "number", "numeric", "integer", "float":
             return .number(
                 info: info,
-                defaultValue: JSONReader.double(json, "default"),
-                minimum: JSONReader.double(json, "min"),
-                maximum: JSONReader.double(json, "max"),
-                step: JSONReader.double(json, "step")
+                defaultValue: JSONReader.double(defaultValue),
+                minimum: JSONReader.double(
+                    setting(json, "minvalue", olderKey: "min")
+                ),
+                maximum: JSONReader.double(
+                    setting(json, "maxvalue", olderKey: "max")
+                ),
+                step: JSONReader.double(
+                    setting(json, "incrementby", olderKey: "step")
+                )
             )
         case "text", "textarea":
             return .text(
                 info: info,
-                defaultValue: JSONReader.string(json, "default")
+                defaultValue: JSONReader.string(defaultValue)
             )
         case "fileinput", "multifileinput", "combinefileinput":
             return .file(info: info)
@@ -162,9 +173,25 @@ public enum WiroModelParameter: Sendable, Equatable {
             return .unknown(
                 info: info,
                 type: type,
-                defaultValue: json["default"]
+                defaultValue: defaultValue
             )
         }
+    }
+
+    /// Reads a setting of a parameter.
+    ///
+    /// Wiro sends an empty string for one that is not set; `olderKey` is read
+    /// only when `key` holds nothing.
+    private static func setting(
+        _ json: WiroJSON,
+        _ key: String,
+        olderKey: String
+    ) -> WiroJSONValue? {
+        guard let value = json[key], value != .null, value != .string("")
+        else {
+            return json[olderKey]
+        }
+        return value
     }
 }
 

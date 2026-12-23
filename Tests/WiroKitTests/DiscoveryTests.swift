@@ -86,6 +86,15 @@ struct DiscoveryModelTests {
         #expect(decoded == json["dynamicprice"])
     }
 
+    @Test("reads the discount in percent")
+    func discount() {
+        #expect(WiroModel.parse(["discount": 60]).discount == 60)
+        #expect(WiroModel.parse(["discount": "12.5"]).discount == 12.5)
+        #expect(WiroModel.parse(["discount": 0]).discount == 0)
+        #expect(WiroModel.parse(["discount": .null]).discount == nil)
+        #expect(WiroModel.parse([:]).discount == nil)
+    }
+
     @Test("sort and order api values match the wire protocol")
     func sortWireValues() {
         #expect(WiroModelSort.relevance.apiValue == "relevance")
@@ -148,6 +157,61 @@ struct DiscoveryModelTests {
             return
         }
         #expect(type == "futureType")
+    }
+
+    @Test("reads defaults, limits, and option labels from the live keys")
+    func liveParameterKeys() throws {
+        let schema = WiroModelSchema.parse(try decodeObject(liveSchemaFixtureJSON))
+        try #require(schema.parameters.count == 5)
+
+        guard case .text(_, let prompt) = schema.parameters[0],
+              case .select(_, let options, let resolution) = schema.parameters[1],
+              case .number(_, let seed, let min, let max, let step) =
+                schema.parameters[2],
+              case .number(_, let sharpen, _, let sharpenMax, let sharpenStep) =
+                schema.parameters[3],
+              case .unknown(_, _, let toolCalls) = schema.parameters[4]
+        else {
+            Issue.record("Unexpected parameter kinds")
+            return
+        }
+        #expect(prompt == "A diver")
+        #expect(resolution == "480p")
+        #expect(options.map(\.label) == ["480P", "4K Wiro"])
+        #expect(options.map(\.value) == ["480p", "4k-wiro"])
+        #expect(seed == 0)
+        #expect(min == 0)
+        #expect(max == Double(UInt64.max))
+        #expect(step == 1)
+        #expect(sharpen == nil)
+        #expect(sharpenMax == 1)
+        #expect(sharpenStep == 0.01)
+        #expect(toolCalls == "true")
+
+        #expect(
+            schema.validate(["seed": -1, "sharpen": 2]) == [
+                "seed must be at least 0",
+                "sharpen must be at most 1",
+            ]
+        )
+        // A limit above Int.max is written out too.
+        #expect(schema.validate(["seed": 1e30]).count == 1)
+    }
+
+    @Test("reads the older parameter keys only where the live ones are empty")
+    func olderParameterKeys() {
+        func defaultValue(_ live: WiroJSONValue?) -> String? {
+            var json: WiroJSON = ["type": "text", "default": "older"]
+            json["defaultvalue"] = live
+            guard case .text(_, let value) = WiroModelParameter.parse(json)
+            else { return nil }
+            return value
+        }
+
+        #expect(defaultValue("live") == "live")
+        #expect(defaultValue("") == "older")
+        #expect(defaultValue(.null) == "older")
+        #expect(defaultValue(nil) == "older")
     }
 
     @Test("schema.validate happy path and each violation kind")
@@ -535,6 +599,54 @@ private let schemaFixtureObjectLiteral = #"""
 """#
 
 private let schemaFixtureJSON = schemaFixtureObjectLiteral
+
+private let liveSchemaFixtureJSON = #"""
+{
+  "parameters": [
+    {
+      "title": "",
+      "items": [
+        {
+          "id": "prompt",
+          "type": "textarea",
+          "defaultvalue": "A diver",
+          "minvalue": "", "maxvalue": "", "incrementby": ""
+        },
+        {
+          "id": "resolution",
+          "type": "select",
+          "defaultvalue": "480p",
+          "minvalue": "", "maxvalue": "", "incrementby": "",
+          "options": [
+            {"text": "480P", "value": "480p"},
+            {"text": "4K Wiro", "value": "4k-wiro"}
+          ]
+        },
+        {
+          "id": "seed",
+          "type": "number",
+          "defaultvalue": "0",
+          "minvalue": "0",
+          "maxvalue": "18446744073709551615",
+          "incrementby": "1"
+        },
+        {
+          "id": "sharpen",
+          "type": "float",
+          "defaultvalue": "",
+          "minvalue": "0", "maxvalue": "1", "incrementby": "0.01"
+        },
+        {
+          "id": "parallel_tool_calls",
+          "type": "checkbox",
+          "defaultvalue": "true",
+          "minvalue": "", "maxvalue": "", "incrementby": ""
+        }
+      ]
+    }
+  ]
+}
+"""#
 
 private func decodeObject(_ json: String) throws -> WiroJSON {
     let data = Data(json.utf8)
