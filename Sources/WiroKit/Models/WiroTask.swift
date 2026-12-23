@@ -22,8 +22,17 @@ public struct WiroTask: Sendable, Equatable {
     public let endTime: Date?
     /// Total task duration.
     public let elapsed: Duration?
-    /// Final billed cost.
+    /// List price of the run, before any discount.
+    ///
+    /// A failed run carries it too, although it costs nothing. Read
+    /// ``chargedCost`` for what was paid.
     public let totalCost: Double?
+    /// What your Wiro wallet paid for the run.
+    ///
+    /// `nil` until the charge is booked, a second or two after the run ends:
+    /// read the task again with ``WiroClient/getTask(_:)``. `0` for a free,
+    /// failed or cancelled run.
+    public let chargedCost: Double?
     /// Files or structured values produced by the task.
     public let outputs: [WiroTaskOutput]
     /// Model description captured with the task.
@@ -48,6 +57,7 @@ public struct WiroTask: Sendable, Equatable {
         endTime: Date? = nil,
         elapsed: Duration? = nil,
         totalCost: Double? = nil,
+        chargedCost: Double? = nil,
         outputs: [WiroTaskOutput] = [],
         modelDescription: String? = nil,
         modelOwner: String? = nil,
@@ -65,6 +75,7 @@ public struct WiroTask: Sendable, Equatable {
         self.endTime = endTime
         self.elapsed = elapsed
         self.totalCost = totalCost
+        self.chargedCost = chargedCost
         self.outputs = outputs
         self.modelDescription = modelDescription
         self.modelOwner = modelOwner
@@ -118,6 +129,7 @@ public struct WiroTask: Sendable, Equatable {
             endTime: JSONReader.date(json, "endtime"),
             elapsed: durationFromSeconds(json["elapsedseconds"]),
             totalCost: JSONReader.double(json, "totalcost"),
+            chargedCost: JSONReader.double(json, "chargedcost"),
             outputs: outputs,
             modelDescription: JSONReader.string(json, "modeldescription"),
             modelOwner: JSONReader.string(json, "modelslugowner"),

@@ -48,7 +48,7 @@ Add WiroKit to your `Package.swift`:
 dependencies: [
     .package(
         url: "https://github.com/wiroai/Swift-QuickStart.git",
-        from: "0.1.0"
+        from: "0.2.0"
     ),
 ],
 ```
@@ -174,7 +174,28 @@ let problems = schema.validate([
 ```
 
 `validate` returns human-readable problems and an empty array when the
-parameters satisfy the schema.
+parameters satisfy the schema: a missing required value, an option the model
+does not have, or a number outside its limits. `schema.parameters` carries each
+setting's default, limits and options.
+
+## What a run costs
+
+Before a run, `schema.model.dynamicPrice` holds the model's price rows as JSON
+text ([format](https://wiro.ai/docs/pricing)). `approximateCost` is `0` for a
+model that has price rows. These are list prices: `schema.model.discount` is the
+percent that comes off, and at `100` the run is free.
+
+After a run, `task.chargedCost` is what your wallet paid, and `0` for a free,
+failed or cancelled run. It is `nil` until the charge is booked, a second or two
+after the run ends, so read the task again:
+
+```swift
+try await Task.sleep(for: .seconds(2))
+let task = try await client.getTask(token) // run.taskToken
+print(task.chargedCost as Any)
+```
+
+`task.totalCost` is the list price, also on a failed run.
 
 ## Polling and WebSocket tracking
 

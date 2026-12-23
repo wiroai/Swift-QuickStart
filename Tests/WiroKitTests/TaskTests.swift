@@ -103,6 +103,20 @@ struct WiroTaskParsingTests {
         #expect(task.parameters["prompt"]?.stringValue == "hi")
     }
 
+    @Test("reads the charged cost apart from the list price")
+    func chargedCost() {
+        let charged = WiroTask.parse(["totalcost": "0.15", "chargedcost": "0.06"])
+        #expect(charged.totalCost == 0.15)
+        #expect(charged.chargedCost == 0.06)
+
+        let free = WiroTask.parse(["totalcost": "0.15", "chargedcost": "0"])
+        #expect(free.chargedCost == 0)
+
+        let notBooked = WiroTask.parse(["totalcost": "0.15", "chargedcost": .null])
+        #expect(notBooked.chargedCost == nil)
+        #expect(WiroTask.parse(["totalcost": "0.15"]).chargedCost == nil)
+    }
+
     @Test("isSuccessful truth table")
     func isSuccessfulTruthTable() {
         func task(

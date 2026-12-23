@@ -113,8 +113,8 @@ public struct WiroModelSchema: Sendable, Equatable {
     }
 
     private func formatNumber(_ value: Double) -> String {
-        if value.rounded() == value, value.isFinite {
-            return String(Int(value))
+        if let whole = Int(exactly: value) {
+            return String(whole)
         }
         return String(value)
     }

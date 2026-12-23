@@ -59,16 +59,24 @@ public struct WiroModel: Sendable, Equatable {
     public let samples: [String]
     /// Approximate processing time reported by Wiro.
     public let computingTime: String?
-    /// Approximate cost reported by Wiro.
+    /// Approximate list price of a run in US dollars, before ``discount``.
+    ///
+    /// `0` for a model that has price rows: read ``dynamicPrice`` there.
     public let approximateCost: String?
-    /// JSON text of the model's pricing tiers, such as
+    /// JSON text of the model's price rows, such as
     /// `[{"inputs":{},"price":0.09,"priceMethod":"per-run"}]`.
     ///
     /// Read from the `dynamicprice` field of both `Tool/List` and
-    /// `Tool/Detail` responses.
+    /// `Tool/Detail` responses. These are list prices, before ``discount``.
     public let dynamicPrice: String?
-    /// Cost-per-second descriptor.
+    /// List price of one second of run time, before ``discount``.
     public let cps: String?
+    /// Discount in percent that comes off every list price of the model.
+    ///
+    /// `100` means a run is free. It is your account's own discount when the
+    /// client has credentials and that one is higher than the public one.
+    /// `nil` when there is none.
+    public let discount: Double?
     /// Aggregate execution statistics.
     public let taskStats: WiroModelTaskStats?
     /// Original API payload for forward-compatible access.
@@ -95,6 +103,7 @@ public struct WiroModel: Sendable, Equatable {
         approximateCost: String? = nil,
         dynamicPrice: String? = nil,
         cps: String? = nil,
+        discount: Double? = nil,
         taskStats: WiroModelTaskStats? = nil,
         raw: WiroJSON
     ) {
@@ -112,6 +121,7 @@ public struct WiroModel: Sendable, Equatable {
         self.approximateCost = approximateCost
         self.dynamicPrice = dynamicPrice
         self.cps = cps
+        self.discount = discount
         self.taskStats = taskStats
         self.raw = raw
     }
@@ -149,6 +159,7 @@ public struct WiroModel: Sendable, Equatable {
             approximateCost: JSONReader.string(json, "approximatelycost"),
             dynamicPrice: JSONReader.jsonText(json, "dynamicprice"),
             cps: JSONReader.string(json, "cps"),
+            discount: JSONReader.double(json, "discount"),
             taskStats: taskStatsJSON.map(WiroModelTaskStats.parse),
             raw: json
         )
